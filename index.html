@@ -4,10 +4,10 @@
 <meta name="p:domain_verify" content="108edc694580f8525cf9ae0dcaa16564"/>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>1Minute Plants — Rare Plants, Booklets & Botanical Discoveries</title>
-<meta name="description" content="Rare and unusual plants from around the world in one minute. The Chromatic Nectar Atlas, botanical booklets, coloring books and collabs from @1minute.plants.">
+<title>1Minute Plants — Rare Plants in One Minute</title>
+<meta name="description" content="The world's rarest plants, in one minute. Blue tomatoes, frost-proof berries, unusual honeys. By @1minute.plants.">
 <meta property="og:title" content="1Minute Plants — Rare Plants in One Minute">
-<meta property="og:description" content="Join the 100K+ community discovering the world's rarest plants, colorful fungi and unusual honeys.">
+<meta property="og:description" content="Blue tomatoes that tan in the sun. Berries that survive −40°F. Rare plants, one minute at a time.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,99 +21,91 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:'Fraunces',serif;line-height:1.08;font-weight:600}
 .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.25s;border:1px solid transparent}
+.btn-solid{background:linear-gradient(120deg,var(--accent2),var(--accent));color:#04140c}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(87,200,255,.35)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 
 /* NAV */
 nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(7,17,13,.78);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700}
 .logo span{color:var(--accent2)}
-.nav-links{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
+.nav-links{display:flex;gap:24px;font-size:.92rem;color:var(--muted)}
 .nav-links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;font-weight:600;font-size:.92rem;transition:.25s;border:1px solid transparent}
-.btn-solid{background:linear-gradient(120deg,var(--accent2),var(--accent));color:#04140c}
-.btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(87,200,255,.35)}
-.btn-ghost{border-color:var(--line);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 @media(max-width:640px){.nav-links{display:none}}
 
 /* HERO */
-.hero{position:relative;padding:88px 0 70px;background:
-  radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.16),transparent 60%),
-  radial-gradient(700px 500px at -10% 30%,rgba(123,224,163,.12),transparent 60%)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:14px 0 18px}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,12,8,.95) 0%,rgba(4,12,8,.35) 45%,rgba(4,12,8,.15) 100%)}
+.hero-in{position:relative;z-index:2;padding:120px 0 64px;width:100%}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);max-width:14ch}
 .hero h1 em{font-style:italic;color:var(--accent)}
-.hero p.lead{color:var(--muted);font-size:1.12rem;max-width:34rem}
-.hero-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-.stats{display:flex;gap:34px;margin-top:42px;flex-wrap:wrap}
+.hero p{color:#d7e9dd;font-size:1.1rem;margin-top:14px;max-width:30rem}
+.hero-cta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap}
 .stat b{font-family:'Fraunces',serif;font-size:1.7rem;display:block;color:var(--accent2)}
-.stat span{font-size:.82rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.hero-img{border-radius:28px;overflow:hidden;border:1px solid var(--line);transform:rotate(2deg);box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.hero-img img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-img{max-width:420px}}
-
-/* MARQUEE */
-.marquee{border-block:1px solid var(--line);padding:14px 0;overflow:hidden;background:var(--bg2)}
-.marquee-track{display:flex;gap:48px;white-space:nowrap;animation:scroll 28s linear infinite;font-family:'Fraunces',serif;font-style:italic;color:var(--muted);font-size:1.05rem}
-@keyframes scroll{to{transform:translateX(-50%)}}
+.stat span{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:700px){.hero-bg{grid-template-columns:1fr 1fr}.hero-bg img:last-child{display:none}}
 
 /* SECTIONS */
-section{padding:84px 0}
-.sec-head{max-width:640px;margin-bottom:40px}
-.sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:10px 0 12px}
-.sec-head p{color:var(--muted)}
+section{padding:72px 0}
+.sec-head{margin-bottom:34px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-top:8px}
 
-/* FEATURE */
-.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.feature{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:420px;display:flex;align-items:flex-end}
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gitem{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.gitem:hover img{transform:scale(1.07)}
+.gitem figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:.85rem;font-weight:600;background:linear-gradient(to top,rgba(4,12,8,.9),transparent)}
+@media(max-width:860px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+/* FEATURES */
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.feature{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:440px;display:flex;align-items:flex-end}
 .feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
 .feature:hover img{transform:scale(1.06)}
-.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,12,8,.92) 0%,rgba(4,12,8,.25) 55%,transparent)}
-.feature-body{position:relative;z-index:2;padding:28px}
-.feature-body h3{font-size:1.6rem;margin-bottom:8px}
-.feature-body p{color:#cfe3d6;font-size:.95rem;max-width:26rem}
-.tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(87,200,255,.18);color:var(--accent);border:1px solid rgba(87,200,255,.4);margin-bottom:12px}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,12,8,.92) 0%,rgba(4,12,8,.2) 55%,transparent)}
+.feature-body{position:relative;z-index:2;padding:26px}
+.feature-body h3{font-size:1.6rem;margin-bottom:6px}
+.feature-body p{color:#cfe3d6;font-size:.95rem;max-width:24rem}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(87,200,255,.18);color:var(--accent);border:1px solid rgba(87,200,255,.4);margin-bottom:10px}
 @media(max-width:760px){.feature-grid{grid-template-columns:1fr}}
 
-/* TABS + CARDS */
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 .9rem 'Inter';cursor:pointer;transition:.2s}
-.tab:hover{color:var(--ink);border-color:var(--accent2)}
-.tab.active{background:var(--accent2);color:#04140c;border-color:var(--accent2)}
+/* SHOP CARDS */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
-.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:12px;transition:.3s}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.3s}
 .card:hover{transform:translateY(-5px);border-color:rgba(123,224,163,.45);box-shadow:0 18px 40px rgba(0,0,0,.4)}
-.card .icon{font-size:1.9rem}
-.card h3{font-size:1.25rem}
-.card p{color:var(--muted);font-size:.94rem;flex:1}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.2rem}
+.card p{color:var(--muted);font-size:.92rem;flex:1}
 .badge{align-self:flex-start;padding:3px 11px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid}
 .b-price{color:var(--gold);border-color:rgba(242,193,78,.5);background:rgba(242,193,78,.08)}
 .b-free{color:var(--accent2);border-color:rgba(123,224,163,.5);background:rgba(123,224,163,.08)}
 .b-soon{color:var(--muted);border-color:var(--line)}
 .b-shop{color:var(--accent);border-color:rgba(87,200,255,.5);background:rgba(87,200,255,.08)}
 .b-open{color:#ff9ecf;border-color:rgba(255,158,207,.5);background:rgba(255,158,207,.08)}
-.card .btn{align-self:flex-start;padding:9px 18px;font-size:.88rem}
-.hide{display:none}
+.card .btn{align-self:flex-start;padding:9px 18px;font-size:.88rem;margin-top:6px}
 
-/* ABOUT / FAQ / FOOTER */
-.about{background:var(--bg2);border-block:1px solid var(--line)}
-.about p{color:var(--muted);max-width:44rem;font-size:1.05rem}
-details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px;background:var(--card)}
-summary{cursor:pointer;font-weight:600;font-family:'Fraunces',serif;font-size:1.05rem}
-details p{color:var(--muted);margin-top:10px;font-size:.95rem}
-details a{color:var(--accent);text-decoration:underline}
-footer{padding:56px 0 40px;border-top:1px solid var(--line)}
-.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
-.foot-links{display:flex;gap:22px;color:var(--muted);font-size:.92rem}
-.foot-links a:hover{color:var(--accent)}
-.copy{margin-top:36px;color:#5f7a6a;font-size:.85rem}
+/* SOCIAL */
+.social{background:var(--bg2);border-block:1px solid var(--line);text-align:center}
+.social .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.chip{padding:11px 22px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.92rem;transition:.2s}
+.chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+footer{padding:44px 0 34px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.copy{color:#5f7a6a;font-size:.85rem}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 </style>
@@ -124,160 +116,171 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
   <div class="wrap nav-in">
     <a class="logo" href="#">1Minute <span>Plants</span></a>
     <div class="nav-links">
-      <a href="#featured">Featured</a>
-      <a href="#explore">Explore</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#blue">Blue Series</a>
+      <a href="#shop">Shop</a>
     </div>
-    <a class="btn btn-solid" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">Follow on Instagram</a>
+    <a class="btn btn-solid" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">Follow @1minute.plants</a>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Rare plants · One minute at a time</span>
-      <h1>The world's strangest plants, <em>in one minute.</em></h1>
-      <p class="lead">Blue tomatoes that tan in the sun. Berries that survive −40°F. Honeys in colors most people have never seen. 1Minute Plants documents rare plants, colorful fungi and unusual honeys — with real prices, growing cycles and the science behind them.</p>
-      <div class="hero-cta">
-        <a class="btn btn-solid" href="https://buymeacoffee.com/1minute.plants/e/601525" target="_blank" rel="noopener">Get the Honey Atlas — $4.99</a>
-        <a class="btn btn-ghost" href="#explore">Explore the collection</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>100K+</b><span>Community</span></div>
-        <div class="stat"><b>265+</b><span>Plants documented</span></div>
-        <div class="stat"><b>16</b><span>Rare honeys mapped</span></div>
-      </div>
+  <div class="hero-bg">
+    <img src="g-indig-suntan.jpg" alt="Indigo Rose tomato turning purple in the sun">
+    <img src="g-haskap-frost.jpg" alt="Haskap honeyberry bush in frost">
+    <img src="g-guide-bluedevil.jpg" alt="Blue Devil sea holly">
+  </div>
+  <div class="wrap hero-in">
+    <span class="eyebrow">Rare plants · One minute at a time</span>
+    <h1>The world's strangest plants, <em>in one minute.</em></h1>
+    <p>Blue tomatoes that tan in the sun. Berries that survive −40°F. Honeys in colors most people have never seen.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="https://buymeacoffee.com/1minute.plants/e/601525" target="_blank" rel="noopener">Get the Honey Atlas — $4.99</a>
+      <a class="btn btn-ghost" href="#gallery">See the plants</a>
     </div>
-    <div class="hero-img"><img src="hero.jpg" alt="Indigo Rose tomato — the tomato that tans in the sun"></div>
+    <div class="stats">
+      <div class="stat"><b>100K+</b><span>Community</span></div>
+      <div class="stat"><b>265+</b><span>Plants documented</span></div>
+      <div class="stat"><b>16</b><span>Rare honeys mapped</span></div>
+    </div>
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Indigo Rose Tomato</span><span>✦</span><span>Haskap Honeyberry</span><span>✦</span><span>Blue Devil Sea Holly</span><span>✦</span><span>Chromatic Nectar Atlas</span><span>✦</span><span>Hydnora africana</span><span>✦</span><span>Butterfly Pea</span><span>✦</span><span>Jade Vine</span><span>✦</span><span>Lithops</span><span>✦</span>
-    <span>Indigo Rose Tomato</span><span>✦</span><span>Haskap Honeyberry</span><span>✦</span><span>Blue Devil Sea Holly</span><span>✦</span><span>Chromatic Nectar Atlas</span><span>✦</span><span>Hydnora africana</span><span>✦</span><span>Butterfly Pea</span><span>✦</span><span>Jade Vine</span><span>✦</span><span>Lithops</span><span>✦</span>
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2>Strange, beautiful, real</h2>
+    </div>
+    <div class="gallery">
+      <figure class="gitem reveal"><img src="g-indig-suntan.jpg" alt="Indigo Rose tomato"><figcaption>Indigo Rose — the tomato that tans</figcaption></figure>
+      <figure class="gitem reveal"><img src="g-indig-sliced.jpg" alt="Sliced Indigo Rose tomato"><figcaption>Purple outside, red inside</figcaption></figure>
+      <figure class="gitem reveal"><img src="g-haskap-frost.jpg" alt="Haskap in frost"><figcaption>Haskap — blooms in frost</figcaption></figure>
+      <figure class="gitem reveal"><img src="g-haskap-taste.jpg" alt="Haskap berries"><figcaption>Blueberry meets raspberry</figcaption></figure>
+      <figure class="gitem reveal"><img src="g-guide-seeds.jpg" alt="Sowing Indigo Rose seeds"><figcaption>Grow Guide · Step 1: Seeds</figcaption></figure>
+      <figure class="gitem reveal"><img src="g-guide-plant.jpg" alt="Planting haskap"><figcaption>Grow Guide · Planting</figcaption></figure>
+      <figure class="gitem reveal"><img src="g-guide-bluedevil.jpg" alt="Blue Devil sea holly"><figcaption>Blue Devil — a carrot cousin</figcaption></figure>
+      <figure class="gitem reveal"><img src="g-guide-harvest.jpg" alt="Harvesting Indigo Rose tomatoes"><figcaption>Grow Guide · Harvest</figcaption></figure>
+    </div>
   </div>
-</div>
+</section>
 
-<section id="featured">
+<section id="blue" style="padding-top:10px">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">December Blue Series</span>
       <h2>Blue plants, real economics</h2>
-      <p>Every feature breaks down price-by-weight, growing cycles and backyard value — so you know exactly what a plant costs, earns and demands before you grow it.</p>
     </div>
     <div class="feature-grid">
       <article class="feature reveal">
-        <img src="indigo-rose.jpg" alt="Sliced Indigo Rose tomato showing deep purple skin and red flesh">
+        <img src="indigo-rose.jpg" alt="Sliced Indigo Rose tomato">
         <div class="feature-body">
           <span class="tag">Oregon · USA</span>
           <h3>Indigo Rose Tomato</h3>
-          <p>The tomato that gets a suntan. Anthocyanin-rich skin turns deep purple-black in sunlight while the flesh stays red. Grow it from seed for cents per plant.</p>
+          <p>Sunlight turns its skin deep purple-black. Grow it from seed for cents per plant.</p>
         </div>
       </article>
       <article class="feature reveal">
-        <img src="haskap.jpg" alt="Haskap honeyberries harvested from the bush">
+        <img src="haskap.jpg" alt="Haskap honeyberries">
         <div class="feature-body">
           <span class="tag">Canada · Northern USA</span>
           <h3>Haskap Honeyberry</h3>
-          <p>Hardy to −40°F, fruiting for 30+ years. Two shrubs, 4–7 lb of berries a year at maturity — fruit that sells for $10–$15 per pound.</p>
+          <p>Hardy to −40°F, fruiting 30+ years. Berries worth $10–$15 per pound.</p>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="explore" style="padding-top:20px">
+<section id="shop" style="padding-top:10px">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Explore</span>
-      <h2>Booklets, shop & collabs</h2>
-      <p>Collector's editions, field guides and partnerships from the 1Minute Plants studio.</p>
+      <span class="eyebrow">Shop</span>
+      <h2>Guides & booklets</h2>
     </div>
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-cat="All">All</button>
-      <button class="tab" data-cat="Booklets">Booklets</button>
-      <button class="tab" data-cat="Coloring Books">Coloring Books</button>
-      <button class="tab" data-cat="Shop">Shop</button>
-      <button class="tab" data-cat="Collabs">Collabs</button>
+    <div class="grid">
+      <article class="card reveal">
+        <img src="g-haskap-taste.jpg" alt="The Chromatic Nectar Atlas">
+        <div class="body">
+          <span class="badge b-price">$4.99</span>
+          <h3>The Chromatic Nectar Atlas</h3>
+          <p>Collector's Illustrated Edition — 16 rare honeys from around the world.</p>
+          <a class="btn btn-ghost" href="https://buymeacoffee.com/1minute.plants/e/601525" target="_blank" rel="noopener">Get the Atlas</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <img src="g-guide-seeds.jpg" alt="Blue Plants 5-Step Grow Guide">
+        <div class="body">
+          <span class="badge b-shop">Grow Guide</span>
+          <h3>Blue Plants: 5-Step Grow Guide</h3>
+          <p>Indigo Rose, Haskap & Blue Devil — step-by-step, with real seed prices.</p>
+          <a class="btn btn-ghost" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">DM to Order</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <img src="g-guide-plant.jpg" alt="Honey Vault free guide">
+        <div class="body">
+          <span class="badge b-free">Free</span>
+          <h3>Honey Vault</h3>
+          <p>Where to buy authentic global honeys — sourcing notes for every Atlas honey.</p>
+          <a class="btn btn-ghost" href="https://buymeacoffee.com/1minute.plants/where-buy-authentic-global-honeys-the-chromatic-nectar-atlas-vault" target="_blank" rel="noopener">Read Free</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <img src="g-guide-harvest.jpg" alt="Amazon Idea List">
+        <div class="body">
+          <span class="badge b-shop">Shop</span>
+          <h3>Amazon Idea List: Rare Honeys</h3>
+          <p>Curated Amazon list of the authentic honeys featured in the Atlas.</p>
+          <a class="btn btn-ghost" href="https://amzn.to/48yyQsQ" target="_blank" rel="noopener">Shop the List</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <img src="g-guide-bluedevil.jpg" alt="Coming soon guides">
+        <div class="body">
+          <span class="badge b-soon">Coming Soon</span>
+          <h3>More Guides in Production</h3>
+          <p>Chroma Myco fungi guide, Medicinal Plants, Prospecting Minerals & botanical coloring books.</p>
+          <a class="btn btn-ghost" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">Follow for Updates</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <img src="g-indig-sliced.jpg" alt="Collab with 1Minute Plants">
+        <div class="body">
+          <span class="badge b-open">Open</span>
+          <h3>Collab With 1Minute Plants</h3>
+          <p>Carousel collabs & botanical brand partnerships for creators and growers.</p>
+          <a class="btn btn-ghost" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">DM to Collab</a>
+        </div>
+      </article>
     </div>
-    <div class="grid" id="grid"></div>
   </div>
 </section>
 
-<section class="about" id="about">
+<section class="social">
   <div class="wrap reveal">
-    <span class="eyebrow">About</span>
-    <h2 style="margin:10px 0 16px;font-size:clamp(1.9rem,4vw,2.6rem)">A field atlas for the curious</h2>
-    <p>1Minute Plants documents the world's rare plants, colorful fungi and unusual honeys — bite-sized discoveries shared with a curious global community of growers, collectors and nature lovers. Every post pairs striking visuals with verified prices, maps and growing data, so wonder always comes with something useful.</p>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2>Good questions</h2>
+    <span class="eyebrow">Follow the discoveries</span>
+    <h2 style="margin-top:8px">One minute, every day</h2>
+    <div class="row">
+      <a class="chip" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">Instagram</a>
+      <a class="chip" href="https://x.com/1minuteplants" target="_blank" rel="noopener">X</a>
+      <a class="chip" href="https://www.pinterest.com/oneminp/" target="_blank" rel="noopener">Pinterest</a>
+      <a class="chip" href="https://www.youtube.com/@1minuteplants" target="_blank" rel="noopener">YouTube</a>
+      <a class="chip" href="https://1minuteplants.substack.com" target="_blank" rel="noopener">Newsletter</a>
+      <a class="chip" href="https://buymeacoffee.com/1minute.plants/e/601525" target="_blank" rel="noopener">Shop</a>
     </div>
-    <details class="reveal"><summary>How do I get The Chromatic Nectar Atlas?</summary>
-      <p>The Collector's Illustrated Edition — 23 pages, 16 rare honeys from around the world — is available for $4.99 on our <a href="https://buymeacoffee.com/1minute.plants/e/601525" target="_blank" rel="noopener">Buy Me a Coffee page</a>.</p></details>
-    <details class="reveal"><summary>How do I order a collector's edition?</summary>
-      <p>Send a DM to <a href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">@1minute.plants on Instagram</a> and we'll sort it out personally.</p></details>
-    <details class="reveal"><summary>Can I collab with 1Minute Plants?</summary>
-      <p>Yes — carousel collabs and botanical brand partnerships are open for creators and growers. DM us on Instagram with your idea.</p></details>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="logo" href="#">1Minute <span>Plants</span></a>
-        <p style="color:var(--muted);margin-top:10px;max-width:22rem;font-size:.92rem">Rare plants, colorful fungi and unusual honeys — documented one minute at a time.</p>
-      </div>
-      <div class="foot-links">
-        <a href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://x.com/1minuteplants" target="_blank" rel="noopener">X</a>
-        <a href="https://buymeacoffee.com/1minute.plants/e/601525" target="_blank" rel="noopener">Shop</a>
-        <a href="#explore">Explore</a>
-      </div>
-    </div>
-    <p class="copy">© 2026 1Minute Plants. All rights reserved.</p>
+  <div class="wrap foot">
+    <a class="logo" href="#">1Minute <span>Plants</span></a>
+    <p class="copy">© 2026 1Minute Plants. Rare plants, one minute at a time.</p>
   </div>
 </footer>
 
 <script>
-const IG="https://www.instagram.com/1minute.plants/";
-const SHOP="https://buymeacoffee.com/1minute.plants/e/601525";
-const ITEMS=[
- {cat:"Booklets",icon:"🍯",title:"The Chromatic Nectar Atlas",desc:"Collector's Illustrated Edition. 23-page illustrated guide to 16 rare honeys from around the world, with colors most people have never seen.",badge:["$4.99","b-price"],btn:["Get the Atlas",SHOP]},
- {cat:"Booklets",icon:"🍄",title:"Chroma Myco: The Forbidden Spectrum of Fungi",desc:"Collector's Edition guide to the world's most colorful and unusual fungi.",badge:["Collector's Edition","b-price"],btn:["DM to Order",IG]},
- {cat:"Booklets",icon:"🌿",title:"Medicinal Plants Guide",desc:"Grand illustrated guide covering 36 remarkable plants and their traditional stories.",badge:["Coming Soon","b-soon"]},
- {cat:"Booklets",icon:"⛏️",title:"Prospecting Minerals Guide",desc:"Field guide to remarkable minerals and where prospectors find them.",badge:["Coming Soon","b-soon"]},
- {cat:"Coloring Books",icon:"🖍️",title:"Botanical Coloring Books",desc:"Detailed rare-plant line art coloring collection, in production now.",badge:["Coming Soon","b-soon"],btn:["Follow for Updates",IG]},
- {cat:"Shop",icon:"🛒",title:"Amazon Idea List: Rare Honeys",desc:"Curated Amazon list of authentic global honeys featured in the Atlas.",badge:["Shop","b-shop"],btn:["Shop the List","https://amzn.to/48yyQsQ"]},
- {cat:"Shop",icon:"📖",title:"Honey Vault: Where to Buy Authentic Global Honeys",desc:"Free guide post with sourcing notes for every honey in the Atlas.",badge:["Free","b-free"],btn:["Read Free","https://buymeacoffee.com/1minute.plants/where-buy-authentic-global-honeys-the-chromatic-nectar-atlas-vault"]},
- {cat:"Shop",icon:"☕",title:"Buy Me a Coffee Shop",desc:"All current 1Minute Plants digital publications in one place.",badge:["Shop","b-shop"],btn:["Visit Shop",SHOP]},
- {cat:"Collabs",icon:"🤝",title:"Collab With 1Minute Plants",desc:"Carousel collabs and botanical brand partnerships for creators and growers.",badge:["Open","b-open"],btn:["DM to Collab",IG]},
-];
-const grid=document.getElementById('grid');
-function render(cat){
-  grid.innerHTML=ITEMS.filter(i=>cat==="All"||i.cat===cat).map(i=>`
-   <article class="card">
-     <div class="icon">${i.icon}</div>
-     <span class="badge ${i.badge[1]}">${i.badge[0]}</span>
-     <h3>${i.title}</h3><p>${i.desc}</p>
-     ${i.btn?`<a class="btn btn-ghost" href="${i.btn[1]}" target="_blank" rel="noopener">${i.btn[0]}</a>`:""}
-   </article>`).join("");
-}
-render("All");
-document.getElementById('tabs').addEventListener('click',e=>{
-  const b=e.target.closest('.tab'); if(!b)return;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  b.classList.add('active'); render(b.dataset.cat);
-});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
