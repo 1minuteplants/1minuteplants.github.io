@@ -28,18 +28,21 @@ nav{position:fixed;top:12px;left:12px;right:12px;z-index:50;display:flex;justify
 .navicons a:hover{color:#032013;background:var(--acc);transform:translateY(-2px)}
 .navicons svg{width:20px;height:20px}
 .hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;overflow:hidden}
-.hero-imgs{position:absolute;inset:0;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3px}
+.hero-imgs{position:absolute;inset:0}.hero-imgs img{object-position:center 38%}
 .hero-imgs img{width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(2,10,6,.96) 4%,rgba(2,10,6,.35) 48%,rgba(2,10,6,.18))}
+.hero-imgs img{filter:brightness(.82) saturate(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(2,10,6,.97) 8%,rgba(2,10,6,.72) 42%,rgba(2,10,6,.28) 68%,rgba(2,10,6,.12)),linear-gradient(90deg,rgba(2,10,6,.55),transparent 65%)}
+.hero-panel{max-width:760px;padding:26px 28px 24px;border-radius:28px;background:rgba(10,18,14,.74);border:1px solid rgba(160,255,200,.22);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 24px 70px rgba(0,0,0,.45)}
 .hero-in{position:relative;z-index:2;width:100%;padding:130px 0 108px}
 .kicker svg{width:16px;height:16px;flex:0 0 auto}.kicker{display:inline-flex;white-space:nowrap;gap:8px;align-items:center;padding:7px 14px;border-radius:999px;background:rgba(4,20,13,.55);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
 h1{font-size:clamp(3rem,10vw,7.2rem);line-height:.92;letter-spacing:-.04em;font-weight:900;margin:16px 0 10px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
 h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{font-size:clamp(1rem,2.4vw,1.25rem);color:#dff3e4;max-width:34rem}
+.sub{font-size:clamp(1rem,2.4vw,1.25rem);color:#eefaf0;max-width:34rem;text-shadow:0 2px 14px rgba(0,0,0,.65);font-weight:550}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .chip{display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:rgba(4,20,13,.6);border:1px solid var(--line);backdrop-filter:blur(12px);font-weight:700}
 .chip svg{width:18px;height:18px;color:var(--gold)}
 .chip small{color:var(--mut);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}.tile{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 6px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);text-align:center;transition:.2s}.tile:hover{background:rgba(99,230,164,.18);transform:translateY(-2px)}.tile svg{width:24px;height:24px;color:var(--acc)}.tile b{font-size:.82rem;line-height:1.1}.tile small{color:var(--mut);font-size:.68rem}
 section{padding:44px 0 8px}
 .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .sec-head .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(99,230,164,.22),rgba(85,199,255,.22));border:1px solid var(--line);color:var(--acc)}
@@ -75,7 +78,7 @@ footer{padding:48px 0 20px;text-align:center;color:var(--mut);font-size:.9rem}
 .dock svg{width:24px;height:24px}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:700px){.hero-imgs{grid-template-columns:1fr 1fr}.hero-imgs img:last-child{display:none}.navicons a:nth-child(n+5){display:none}.soc{flex-basis:146px}}
+@media(max-width:700px){.hero-panel{padding:20px 18px 18px;border-radius:24px}.hero-in{padding:120px 0 96px}.tiles{grid-template-columns:repeat(5,1fr);gap:6px}.tile{padding:9px 2px}.tile small{display:none}.navicons a:nth-child(n+5){display:none}.soc{flex-basis:146px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas><div class="glow"></div>
@@ -90,20 +93,23 @@ footer{padding:48px 0 20px;text-align:center;color:var(--mut);font-size:.9rem}
 </div></nav>
 
 <header class="hero">
-<div class="hero-imgs">
-<img src="gallery/blue-java-banana.jpg" alt="Blue Java bananas" fetchpriority="high">
-<img src="gallery/monkey-orchid.jpg" alt="Monkey-face orchid">
-<img src="gallery/lupine-lake.jpg" alt="Lupines by a glacial lake">
-</div>
-<div class="wrap hero-in">
-<span class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Rare plants · One minute</span>
-<h1>Strange plants.<br><em>One minute.</em></h1>
+<div class="hero-imgs"><img src="gallery/blue-java-banana.jpg" alt="Blue Java bananas in rainforest" fetchpriority="high"></div>
+<div class="wrap hero-in"><div class="hero-panel">
+<span class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> 0 → 100K IG · 8 months • 5M Nov</span>
+<h1>The World's<br><em>Strangest Plants</em></h1>
 <p class="sub">Blue bananas, black mangoes, frost-proof berries — plus live games and illustrated guides.</p>
+<div class="tiles">
+<a class="tile" href="gallery.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 3 0 4 0 4 0s0 1 0 4c0 8-4 12-9 12Z"/><path d="M4 21c4-6 8-10 12-12"/></svg><b>Strange Plants</b><small>Gallery</small></a>
+<a class="tile" href="https://minute-ecosim.web.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><b>EcoSim</b><small>3D Lab</small></a>
+<a class="tile" href="https://minute-farm.web.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20 12 4l8 16M7.5 14h9"/></svg><b>Farm</b><small>Play</small></a>
+<a class="tile" href="#guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h13v18H6zM9 7h7M9 11h7"/></svg><b>PDF</b><small>Guides</small></a>
+<a class="tile" href="#socials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><b>100K Proof</b><small>5M Nov</small></a>
+</div>
 <div class="chips">
 <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.6M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/></svg>101.7K <small>Instagram</small></span>
 <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>5M+ <small>views · Nov</small></span>
 <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>1M+ <small>Remix carousel</small></span>
-</div></div></header>
+</div></div></div></header>
 
 <main class="wrap">
 <section id="socials"><div class="sec-head reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.6M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/></svg></span><h2>Follow everywhere</h2><span class="arrows"><button data-scroll="rail-social" data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button data-scroll="rail-social" data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></span></div>
