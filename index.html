@@ -1,288 +1,204 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta name="p:domain_verify" content="108edc694580f8525cf9ae0dcaa16564"/>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>1Minute Plants — Rare Plants in One Minute</title>
-<meta name="description" content="The world's rarest plants, in one minute. Blue tomatoes, frost-proof berries, unusual honeys. By @1minute.plants.">
-<meta property="og:title" content="1Minute Plants — Rare Plants in One Minute">
-<meta property="og:description" content="Blue tomatoes that tan in the sun. Berries that survive −40°F. Rare plants, one minute at a time.">
-<meta property="og:type" content="website">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>1Minute Plants — Rare Plants, Games & Guides</title>
+<meta name="description" content="Rare plants in one minute. 101.7K community, live browser games, illustrated guides and a field gallery.">
+<meta property="og:title" content="1Minute Plants"><meta property="og:description" content="The world's strangest plants, in one minute.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://1minuteplants.github.io/gallery/blue-java-banana.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#07110d; --bg2:#0b1a13; --card:#0e2016; --line:rgba(150,220,180,.14);
-  --ink:#eef7f0; --muted:#9db8a8; --accent:#57c8ff; --accent2:#7be0a3; --gold:#f2c14e;
-  --radius:20px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04120c;--ink:#f2fbf4;--mut:#a8c8b2;--acc:#63e6a4;--blue:#55c7ff;--gold:#ffd166;--glass:rgba(10,32,22,.62);--line:rgba(160,255,200,.16);--r:24px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden;padding-bottom:92px}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:'Fraunces',serif;line-height:1.08;font-weight:600}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.25s;border:1px solid transparent}
-.btn-solid{background:linear-gradient(120deg,var(--accent2),var(--accent));color:#04140c}
-.btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(87,200,255,.35)}
-.btn-ghost{border-color:var(--line);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-
-/* NAV */
-nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(7,17,13,.78);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700}
-.logo span{color:var(--accent2)}
-.nav-links{display:flex;gap:24px;font-size:.92rem;color:var(--muted)}
-.nav-links a:hover{color:var(--ink)}
-@media(max-width:640px){.nav-links{display:none}}
-
-/* HERO */
-.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
-.hero-bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
-.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,12,8,.95) 0%,rgba(4,12,8,.35) 45%,rgba(4,12,8,.15) 100%)}
-.hero-in{position:relative;z-index:2;padding:120px 0 64px;width:100%}
-.hero h1{font-size:clamp(2.6rem,7vw,5rem);max-width:14ch}
-.hero h1 em{font-style:italic;color:var(--accent)}
-.hero p{color:#d7e9dd;font-size:1.1rem;margin-top:14px;max-width:30rem}
-.hero-cta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
-.stats{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap}
-.stat b{font-family:'Fraunces',serif;font-size:1.7rem;display:block;color:var(--accent2)}
-.stat span{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-@media(max-width:700px){.hero-bg{grid-template-columns:1fr 1fr}.hero-bg img:last-child{display:none}}
-
-/* SECTIONS */
-section{padding:72px 0}
-.sec-head{margin-bottom:34px}
-.sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-top:8px}
-
-/* GALLERY */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.gitem{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4}
-.gitem img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-.gitem:hover img{transform:scale(1.07)}
-.gitem figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:.85rem;font-weight:600;background:linear-gradient(to top,rgba(4,12,8,.9),transparent)}
-@media(max-width:860px){.gallery{grid-template-columns:repeat(2,1fr)}}
-
-/* FEATURES */
-.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.feature{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:440px;display:flex;align-items:flex-end}
-.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-.feature:hover img{transform:scale(1.06)}
-.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,12,8,.92) 0%,rgba(4,12,8,.2) 55%,transparent)}
-.feature-body{position:relative;z-index:2;padding:26px}
-.feature-body h3{font-size:1.6rem;margin-bottom:6px}
-.feature-body p{color:#cfe3d6;font-size:.95rem;max-width:24rem}
-.tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(87,200,255,.18);color:var(--accent);border:1px solid rgba(87,200,255,.4);margin-bottom:10px}
-@media(max-width:760px){.feature-grid{grid-template-columns:1fr}}
-
-/* SHOP CARDS */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
-.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.3s}
-.card:hover{transform:translateY(-5px);border-color:rgba(123,224,163,.45);box-shadow:0 18px 40px rgba(0,0,0,.4)}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{font-size:1.2rem}
-.card p{color:var(--muted);font-size:.92rem;flex:1}
-.badge{align-self:flex-start;padding:3px 11px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid}
-.b-price{color:var(--gold);border-color:rgba(242,193,78,.5);background:rgba(242,193,78,.08)}
-.b-free{color:var(--accent2);border-color:rgba(123,224,163,.5);background:rgba(123,224,163,.08)}
-.b-soon{color:var(--muted);border-color:var(--line)}
-.b-shop{color:var(--accent);border-color:rgba(87,200,255,.5);background:rgba(87,200,255,.08)}
-.b-open{color:#ff9ecf;border-color:rgba(255,158,207,.5);background:rgba(255,158,207,.08)}
-.card .btn{align-self:flex-start;padding:9px 18px;font-size:.88rem;margin-top:6px}
-
-/* SOCIAL */
-.social{background:var(--bg2);border-block:1px solid var(--line);text-align:center}
-.social .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.chip{padding:11px 22px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.92rem;transition:.2s}
-.chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-
-footer{padding:44px 0 34px}
-.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-.copy{color:#5f7a6a;font-size:.85rem}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vw 40vh at 15% 0%,rgba(85,199,255,.16),transparent 60%),radial-gradient(55vw 45vh at 90% 30%,rgba(99,230,164,.14),transparent 60%),radial-gradient(50vw 40vh at 50% 100%,rgba(255,209,102,.08),transparent 60%)}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+nav{position:fixed;top:12px;left:12px;right:12px;z-index:50;display:flex;justify-content:space-between;align-items:center;max-width:1240px;margin:0 auto;padding:10px 14px;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.logo .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--blue));color:#032013}
+.logo .mark svg{width:24px;height:24px}
+.navicons{display:flex;gap:6px}
+.navicons a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--mut);transition:.2s}
+.navicons a:hover{color:#032013;background:var(--acc);transform:translateY(-2px)}
+.navicons svg{width:20px;height:20px}
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.hero-imgs{position:absolute;inset:0}.hero-imgs img{object-position:center 38%}
+.hero-imgs img{width:100%;height:100%;object-fit:cover}
+.hero-imgs img{filter:brightness(.82) saturate(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(2,10,6,.97) 8%,rgba(2,10,6,.72) 42%,rgba(2,10,6,.28) 68%,rgba(2,10,6,.12)),linear-gradient(90deg,rgba(2,10,6,.55),transparent 65%)}
+.hero-panel{max-width:760px;padding:26px 28px 24px;border-radius:28px;background:rgba(10,18,14,.74);border:1px solid rgba(160,255,200,.22);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.hero-in{position:relative;z-index:2;width:100%;padding:130px 0 108px}
+.kicker svg{width:16px;height:16px;flex:0 0 auto}.kicker{display:inline-flex;white-space:nowrap;gap:8px;align-items:center;padding:7px 14px;border-radius:999px;background:rgba(4,20,13,.55);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(3rem,10vw,7.2rem);line-height:.92;letter-spacing:-.04em;font-weight:900;margin:16px 0 10px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(1rem,2.4vw,1.25rem);color:#eefaf0;max-width:34rem;text-shadow:0 2px 14px rgba(0,0,0,.65);font-weight:550}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:rgba(4,20,13,.6);border:1px solid var(--line);backdrop-filter:blur(12px);font-weight:700}
+.chip svg{width:18px;height:18px;color:var(--gold)}
+.chip small{color:var(--mut);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}.tile{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 6px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);text-align:center;transition:.2s}.tile:hover{background:rgba(99,230,164,.18);transform:translateY(-2px)}.tile svg{width:24px;height:24px;color:var(--acc)}.tile b{font-size:.82rem;line-height:1.1}.tile small{color:var(--mut);font-size:.68rem}
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-head .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(99,230,164,.22),rgba(85,199,255,.22));border:1px solid var(--line);color:var(--acc)}
+.sec-head .ic svg{width:24px;height:24px}
+.sec-head h2{font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:-.03em;font-weight:850}
+.sec-head .arrows{margin-left:auto;display:flex;gap:8px}
+.arrows button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(10px)}
+.arrows button:hover{background:var(--acc);color:#032013}
+.arrows svg{width:18px;height:18px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 18px;margin:0 -18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;flex:0 0 min(78vw,340px);border-radius:var(--r);overflow:hidden;position:relative;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);transition:transform .3s,border-color .3s;display:block}
+.card:hover{transform:translateY(-5px);border-color:rgba(99,230,164,.55)}
+.card .ph{aspect-ratio:4/5;overflow:hidden}
+.card.wide{flex-basis:min(86vw,460px)} .card.wide .ph{aspect-ratio:16/11}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.06)}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(to top,rgba(2,10,6,.94),transparent);display:flex;align-items:flex-end;gap:10px}
+.card .cap h3{font-size:1.18rem;letter-spacing:-.02em}
+.card .cap p{color:var(--mut);font-size:.86rem}
+.play{margin-left:auto;flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--acc);color:#032013;display:grid;place-items:center}
+.play svg{width:20px;height:20px}
+.badge{position:absolute;top:14px;left:14px;z-index:2;padding:6px 12px;border-radius:999px;background:rgba(4,20,13,.65);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.soc{scroll-snap-align:start;flex:0 0 168px;aspect-ratio:1;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);transition:.25s;text-align:center;padding:14px}
+.soc:hover{transform:translateY(-5px) scale(1.02);border-color:rgba(99,230,164,.6)}
+.soc .big{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:#fff}
+.soc .big svg{width:34px;height:34px}
+.soc b{font-size:1rem}.soc small{color:var(--mut);font-size:.78rem;word-break:break-all}
+footer{padding:48px 0 20px;text-align:center;color:var(--mut);font-size:.9rem}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:4px;padding:8px;border-radius:999px;background:rgba(6,24,16,.78);border:1px solid var(--line);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.dock a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--mut);transition:.2s}
+.dock a:hover,.dock a.on{background:linear-gradient(135deg,var(--acc),var(--blue));color:#032013;transform:translateY(-3px)}
+.dock svg{width:24px;height:24px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-</style>
-</head>
-<body>
+@media(max-width:700px){.hero-panel{padding:20px 18px 18px;border-radius:24px}.hero-in{padding:120px 0 96px}.tiles{grid-template-columns:repeat(5,1fr);gap:6px}.tile{padding:9px 2px}.tile small{display:none}.navicons a:nth-child(n+5){display:none}.soc{flex-basis:146px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
-<nav>
-  <div class="wrap nav-in">
-    <a class="logo" href="#">1Minute <span>Plants</span></a>
-    <div class="nav-links">
-      <a href="#gallery">Gallery</a>
-      <a href="gallery.html">Photo Gallery</a>
-      <a href="#blue">Blue Series</a>
-      <a href="#shop">Shop</a>
-    </div>
-    <a class="btn btn-solid" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">Follow @1minute.plants</a>
-  </div>
-</nav>
+/* nature canvas reactable */
+.vine{position:fixed;top:0;z-index:1;pointer-events:none;opacity:.85;width:150px}
+.vine.l{left:0}.vine.r{right:0;transform:scaleX(-1)}
+.vine path{stroke:#2f9e63;fill:none;stroke-width:3;stroke-linecap:round}
+.vine .lf{fill:#35c759;transform-origin:center;animation:sway 4s ease-in-out infinite alternate}
+.vine .fl{fill:#ff8fb2;animation:bloom 3s ease-in-out infinite alternate;transform-origin:center}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@keyframes bloom{from{transform:scale(.85)}to{transform:scale(1.12)}}
+.tile,.soc,.dock a,.navicons a,.sec-head .ic{position:relative}
+.tile::after,.soc::after{content:"✿";position:absolute;top:6px;right:9px;color:#ff8fb2;font-size:14px;opacity:0;transform:scale(.4) rotate(-30deg);transition:.35s}
+.tile:hover::after,.tile:active::after,.soc:hover::after,.soc:active::after{opacity:1;transform:scale(1.25) rotate(20deg)}
+.tile:hover svg,.tile:active svg,.soc:hover svg{animation:wig .5s ease}
+@keyframes wig{0%{transform:rotate(0)}30%{transform:rotate(-10deg) scale(1.15)}60%{transform:rotate(8deg)}100%{transform:rotate(0)}}
+.tile:active,.soc:active,.card:active{transform:scale(.97)}
+.ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,143,178,.55),transparent 70%);width:14px;height:14px;pointer-events:none;animation:rip .7s ease-out forwards;z-index:5}
+@keyframes rip{to{transform:scale(9);opacity:0}}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;font-weight:850;background:linear-gradient(135deg,var(--acc),var(--blue));color:#032013;box-shadow:0 12px 34px rgba(99,230,164,.35);transition:.2s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.pdfbox{border:1px solid rgba(255,209,102,.35);border-radius:32px;padding:22px 18px 6px;background:linear-gradient(160deg,rgba(255,209,102,.10),rgba(99,230,164,.07) 55%,rgba(85,199,255,.08));backdrop-filter:blur(14px)}
+.pdfbox .sec-head .ic{background:linear-gradient(135deg,rgba(255,209,102,.35),rgba(255,143,178,.25));color:var(--gold)}
+.price{color:var(--gold);font-weight:900}
+@media(max-width:700px){.vine{width:86px;opacity:.6}}
+</style></head><body>
+<canvas id="bg" aria-hidden="true"></canvas><div class="glow"></div><svg class="vine l" viewBox="0 0 150 320" aria-hidden="true"><path d="M20 -10 C70 60 10 130 55 200 C85 245 60 285 78 330"/><ellipse class="lf" cx="52" cy="70" rx="20" ry="10" transform="rotate(-35 52 70)"/><ellipse class="lf" cx="28" cy="150" rx="18" ry="9" transform="rotate(30 28 150)"/><ellipse class="lf" cx="66" cy="225" rx="19" ry="10" transform="rotate(-30 66 225)"/><circle class="fl" cx="44" cy="105" r="9"/><circle class="fl" cx="60" cy="270" r="8"/></svg><svg class="vine r" viewBox="0 0 150 320" aria-hidden="true"><path d="M20 -10 C70 60 10 130 55 200 C85 245 60 285 78 330"/><ellipse class="lf" cx="52" cy="70" rx="20" ry="10" transform="rotate(-35 52 70)"/><ellipse class="lf" cx="28" cy="150" rx="18" ry="9" transform="rotate(30 28 150)"/><circle class="fl" cx="44" cy="105" r="9"/><circle class="fl" cx="60" cy="270" r="8"/></svg>
+<nav><a class="logo" href="#"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 3 0 4 0 4 0s0 1 0 4c0 8-4 12-9 12Z"/><path d="M4 21c4-6 8-10 12-12"/></svg></span>1Minute&nbsp;Plants</a>
+<div class="navicons">
+<a href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+<a href="https://www.youtube.com/@1Minute.Plants" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></a>
+<a href="https://www.threads.com/@1minute.plants" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M15.5 8.5c-1-1.6-3.4-2-5.2-.8-2 1.3-2.3 4-.8 5.7 1.3 1.5 3.6 1.6 5 .2 1.2-1.2 1.3-3.2.2-4.5-1-1.2-2.9-1.2-3.9 0-.9 1.1-.6 2.8.6 3.5"/></svg></a>
+<a href="https://x.com/1minuteplants" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l16 18M20 3L4 21"/></svg></a>
+<a href="https://www.pinterest.com/oneminp/" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7c-2.8 0-4.5 1.9-4.5 4.2 0 1.4.6 2.5 1.7 3l.6-1.7c-.4-.4-.6-.9-.6-1.4 0-1.6 1.2-2.7 2.9-2.7 1.5 0 2.5 1 2.5 2.4 0 1.9-.9 3.4-2.2 3.4-.7 0-1.3-.6-1.1-1.4l.7-2.7M10.5 21l1.8-7"/></svg></a>
+<a href="gallery.html" aria-label="Gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg></a>
+</div></nav>
 
 <header class="hero">
-  <div class="hero-bg">
-    <img src="g-indig-suntan.jpg" alt="Indigo Rose tomato turning purple in the sun">
-    <img src="g-haskap-frost.jpg" alt="Haskap honeyberry bush in frost">
-    <img src="g-guide-bluedevil.jpg" alt="Blue Devil sea holly">
-  </div>
-  <div class="wrap hero-in">
-    <span class="eyebrow">Rare plants · One minute at a time</span>
-    <h1>The world's strangest plants, <em>in one minute.</em></h1>
-    <p>Blue tomatoes that tan in the sun. Berries that survive −40°F. Honeys in colors most people have never seen.</p>
-    <div class="hero-cta">
-      <a class="btn btn-solid" href="https://buymeacoffee.com/1minute.plants/e/601525" target="_blank" rel="noopener">Get the Honey Atlas — $4.99</a>
-      <a class="btn btn-ghost" href="#gallery">See the plants</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>100K+</b><span>Community</span></div>
-      <div class="stat"><b>265+</b><span>Plants documented</span></div>
-      <div class="stat"><b>16</b><span>Rare honeys mapped</span></div>
-    </div>
-  </div>
-</header>
+<div class="hero-imgs"><img src="gallery/blue-mango.jpg" alt="Blue mangoes in rainforest" fetchpriority="high"></div>
+<div class="wrap hero-in"><div class="hero-panel">
+<span class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> 0 → 100K IG · 8 months • 5M Nov</span>
+<h1>The World's<br><em>Strangest Plants</em></h1>
+<p class="sub">Blue bananas, black mangoes, frost-proof berries — plus live games and illustrated guides.</p>
+<div class="hero-cta"><a class="btn" href="https://minute-farm.web.app" target="_blank" rel="noopener">🌻 Play 1Minute Farm</a><a class="btn ghost" href="#pdf-shop">📘 PDF Guides</a></div>
+<div class="tiles">
+<a class="tile" href="gallery.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 3 0 4 0 4 0s0 1 0 4c0 8-4 12-9 12Z"/><path d="M4 21c4-6 8-10 12-12"/></svg><b>Strange Plants</b><small>Gallery</small></a>
+<a class="tile" href="https://minute-ecosim.web.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><b>EcoSim</b><small>3D Lab</small></a>
+<a class="tile" href="https://minute-farm.web.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20 12 4l8 16M7.5 14h9"/></svg><b>Farm</b><small>Play</small></a>
+<a class="tile" href="#pdf-shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h13v18H6zM9 7h7M9 11h7"/></svg><b>PDF</b><small>Guides</small></a>
+<a class="tile" href="#socials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><b>100K Proof</b><small>5M Nov</small></a>
+</div>
+</div></div></header>
 
-<section id="gallery">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Gallery</span>
-      <h2>Strange, beautiful, real</h2>
-    </div>
-    <div class="gallery">
-      <figure class="gitem reveal"><img src="g-indig-suntan.jpg" alt="Indigo Rose tomato"><figcaption>Indigo Rose — the tomato that tans</figcaption></figure>
-      <figure class="gitem reveal"><img src="g-indig-sliced.jpg" alt="Sliced Indigo Rose tomato"><figcaption>Purple outside, red inside</figcaption></figure>
-      <figure class="gitem reveal"><img src="g-haskap-frost.jpg" alt="Haskap in frost"><figcaption>Haskap — blooms in frost</figcaption></figure>
-      <figure class="gitem reveal"><img src="g-haskap-taste.jpg" alt="Haskap berries"><figcaption>Blueberry meets raspberry</figcaption></figure>
-      <figure class="gitem reveal"><img src="g-guide-seeds.jpg" alt="Sowing Indigo Rose seeds"><figcaption>Grow Guide · Step 1: Seeds</figcaption></figure>
-      <figure class="gitem reveal"><img src="g-guide-plant.jpg" alt="Planting haskap"><figcaption>Grow Guide · Planting</figcaption></figure>
-      <figure class="gitem reveal"><img src="g-guide-bluedevil.jpg" alt="Blue Devil sea holly"><figcaption>Blue Devil — a carrot cousin</figcaption></figure>
-      <figure class="gitem reveal"><img src="g-guide-harvest.jpg" alt="Harvesting Indigo Rose tomatoes"><figcaption>Grow Guide · Harvest</figcaption></figure>
-    </div>
-  </div>
-</section>
+<main class="wrap">
+<section id="socials"><div class="sec-head reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.6M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/></svg></span><h2>Follow everywhere</h2><span class="arrows"><button data-scroll="rail-social" data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button data-scroll="rail-social" data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></span></div>
+<div class="rail" id="rail-social"><a class="soc" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener" aria-label="Instagram"><span class="big" style="background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span><b>Instagram</b><small>@1minute.plants</small></a><a class="soc" href="https://www.threads.com/@1minute.plants" target="_blank" rel="noopener" aria-label="Threads"><span class="big" style="background:linear-gradient(135deg,#333,#000)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M15.5 8.5c-1-1.6-3.4-2-5.2-.8-2 1.3-2.3 4-.8 5.7 1.3 1.5 3.6 1.6 5 .2 1.2-1.2 1.3-3.2.2-4.5-1-1.2-2.9-1.2-3.9 0-.9 1.1-.6 2.8.6 3.5"/></svg></span><b>Threads</b><small>@1minute.plants</small></a><a class="soc" href="https://www.youtube.com/@1Minute.Plants" target="_blank" rel="noopener" aria-label="YouTube"><span class="big" style="background:linear-gradient(135deg,#ff4e45,#c40000)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><b>YouTube</b><small>@1Minute.Plants</small></a><a class="soc" href="https://x.com/1minuteplants" target="_blank" rel="noopener" aria-label="X"><span class="big" style="background:linear-gradient(135deg,#2b2b2b,#000)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l16 18M20 3L4 21"/></svg></span><b>X</b><small>@1minuteplants</small></a><a class="soc" href="https://www.pinterest.com/oneminp/" target="_blank" rel="noopener" aria-label="Pinterest"><span class="big" style="background:linear-gradient(135deg,#e60023,#a30018)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7c-2.8 0-4.5 1.9-4.5 4.2 0 1.4.6 2.5 1.7 3l.6-1.7c-.4-.4-.6-.9-.6-1.4 0-1.6 1.2-2.7 2.9-2.7 1.5 0 2.5 1 2.5 2.4 0 1.9-.9 3.4-2.2 3.4-.7 0-1.3-.6-1.1-1.4l.7-2.7M10.5 21l1.8-7"/></svg></span><b>Pinterest</b><small>oneminp</small></a><a class="soc" href="https://1minuteplants.substack.com" target="_blank" rel="noopener" aria-label="Substack"><span class="big" style="background:linear-gradient(135deg,#ff8a3d,#ff6719)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 9h16M5 13h14v7l-7-4-7 4z"/></svg></span><b>Substack</b><small>Newsletter</small></a><a class="soc" href="https://buymeacoffee.com/1minute.plants" target="_blank" rel="noopener" aria-label="Coffee"><span class="big" style="background:linear-gradient(135deg,#ffd166,#f2a93b)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg></span><b>Coffee</b><small>Guides & Atlas</small></a><a class="soc" href="https://amzn.to/48yyQsQ" target="_blank" rel="noopener" aria-label="Amazon"><span class="big" style="background:linear-gradient(135deg,#ffb84d,#ff9900)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c4.5 3.4 9.5 3.4 14 0"/><path d="m17.5 12.8 1.8 2-2.6.7"/><path d="M12 4v8M8.5 7.5A3.5 3.5 0 0 1 12 4a3.5 3.5 0 0 1 3.5 3.5c0 2-1.6 3-3.5 3"/></svg></span><b>Amazon</b><small>Grow List</small></a></div></section>
 
-<section id="blue" style="padding-top:10px">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">December Blue Series</span>
-      <h2>Blue plants, real economics</h2>
-    </div>
-    <div class="feature-grid">
-      <article class="feature reveal">
-        <img src="indigo-rose.jpg" alt="Sliced Indigo Rose tomato">
-        <div class="feature-body">
-          <span class="tag">Oregon · USA</span>
-          <h3>Indigo Rose Tomato</h3>
-          <p>Sunlight turns its skin deep purple-black. Grow it from seed for cents per plant.</p>
-        </div>
-      </article>
-      <article class="feature reveal">
-        <img src="haskap.jpg" alt="Haskap honeyberries">
-        <div class="feature-body">
-          <span class="tag">Canada · Northern USA</span>
-          <h3>Haskap Honeyberry</h3>
-          <p>Hardy to −40°F, fruiting 30+ years. Berries worth $10–$15 per pound.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+<section id="games"><div class="sec-head reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5-1.6 0-3-.8-3.9-2H10.9C10 17.2 8.6 18 7 18a5 5 0 0 1-5-5 5 5 0 0 1 5-5Z"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="14" r="1" fill="currentColor" stroke="none"/></svg></span><h2>Play</h2><span class="arrows"><button data-scroll="rail-games" data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button data-scroll="rail-games" data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></span></div>
+<div class="rail" id="rail-games">
+<a class="card wide" href="https://minute-farm.web.app" target="_blank" rel="noopener"><span class="badge">Live game</span><div class="ph"><img src="gallery/sunflower-field.jpg" alt="1Minute Farm game" loading="lazy" decoding="async"></div><div class="cap"><div><h3>1Minute Farm</h3><p>Build · grow · harvest</p></div><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span></div></a>
+<a class="card wide" href="https://minute-ecosim.web.app" target="_blank" rel="noopener"><span class="badge">Live game</span><div class="ph"><img src="gallery/lupine-lake.jpg" alt="EcoSim 3D farm" loading="lazy" decoding="async"></div><div class="cap"><div><h3>EcoSim</h3><p>3D living farm lab</p></div><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span></div></a>
+<article class="card wide"><span class="badge">Coming soon</span><div class="ph"><img src="gallery/durian-orangutan.jpg" alt="Jungle Rush" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Jungle Rush</h3><p>Sand-clearing adventure</p></div></div></article>
+<article class="card wide"><span class="badge">Coming soon</span><div class="ph"><img src="gallery/monkey-orchid.jpg" alt="Botanical Color" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Botanical Color</h3><p>Colour the rare ones</p></div></div></article>
+</div></section>
 
-<section id="shop" style="padding-top:10px">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Shop</span>
-      <h2>Guides & booklets</h2>
-    </div>
-    <div class="grid">
-      <article class="card reveal">
-        <img src="g-haskap-taste.jpg" alt="The Chromatic Nectar Atlas">
-        <div class="body">
-          <span class="badge b-price">$4.99</span>
-          <h3>The Chromatic Nectar Atlas</h3>
-          <p>Collector's Illustrated Edition — 16 rare honeys from around the world.</p>
-          <a class="btn btn-ghost" href="https://buymeacoffee.com/1minute.plants/e/601525" target="_blank" rel="noopener">Get the Atlas</a>
-        </div>
-      </article>
-      <article class="card reveal">
-        <img src="g-guide-seeds.jpg" alt="Blue Plants 5-Step Grow Guide">
-        <div class="body">
-          <span class="badge b-shop">Grow Guide</span>
-          <h3>Blue Plants: 5-Step Grow Guide</h3>
-          <p>Indigo Rose, Haskap & Blue Devil — step-by-step, with real seed prices.</p>
-          <a class="btn btn-ghost" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">DM to Order</a>
-        </div>
-      </article>
-      <article class="card reveal">
-        <img src="g-guide-plant.jpg" alt="Honey Vault free guide">
-        <div class="body">
-          <span class="badge b-free">Free</span>
-          <h3>Honey Vault</h3>
-          <p>Where to buy authentic global honeys — sourcing notes for every Atlas honey.</p>
-          <a class="btn btn-ghost" href="https://buymeacoffee.com/1minute.plants/where-buy-authentic-global-honeys-the-chromatic-nectar-atlas-vault" target="_blank" rel="noopener">Read Free</a>
-        </div>
-      </article>
-      <article class="card reveal">
-        <img src="g-guide-harvest.jpg" alt="Amazon Idea List">
-        <div class="body">
-          <span class="badge b-shop">Shop</span>
-          <h3>Amazon Idea List: Rare Honeys</h3>
-          <p>Curated Amazon list of the authentic honeys featured in the Atlas.</p>
-          <a class="btn btn-ghost" href="https://amzn.to/48yyQsQ" target="_blank" rel="noopener">Shop the List</a>
-        </div>
-      </article>
-      <article class="card reveal">
-        <img src="g-guide-bluedevil.jpg" alt="Coming soon guides">
-        <div class="body">
-          <span class="badge b-soon">Coming Soon</span>
-          <h3>More Guides in Production</h3>
-          <p>Chroma Myco fungi guide, Medicinal Plants, Prospecting Minerals & botanical coloring books.</p>
-          <a class="btn btn-ghost" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">Follow for Updates</a>
-        </div>
-      </article>
-      <article class="card reveal">
-        <img src="g-indig-sliced.jpg" alt="Collab with 1Minute Plants">
-        <div class="body">
-          <span class="badge b-open">Open</span>
-          <h3>Collab With 1Minute Plants</h3>
-          <p>Carousel collabs & botanical brand partnerships for creators and growers.</p>
-          <a class="btn btn-ghost" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">DM to Collab</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+<section id="blue"><div class="sec-head reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 3 0 4 0 4 0s0 1 0 4c0 8-4 12-9 12Z"/><path d="M4 21c4-6 8-10 12-12"/></svg></span><h2>Blue Series</h2><span class="arrows"><button data-scroll="rail-blue" data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button data-scroll="rail-blue" data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></span></div>
+<div class="rail" id="rail-blue">
+<a class="card" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener"><span class="badge">Oregon · USA</span><div class="ph"><img src="g-guide-harvest.jpg" alt="Indigo Rose" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Indigo Rose</h3><p>The tomato that tans</p></div></div></a>
+<a class="card" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener"><span class="badge">Canada · USA</span><div class="ph"><img src="haskap.jpg" alt="Haskap" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Haskap</h3><p>Survives −40°F</p></div></div></a>
+<a class="card" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener"><span class="badge">Tropics</span><div class="ph"><img src="gallery/blue-java-banana.jpg" alt="Blue Java" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Blue Java</h3><p>Ice-cream banana</p></div></div></a>
+<a class="card" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener"><span class="badge">Forest find</span><div class="ph"><img src="gallery/blue-mango.jpg" alt="Blue Mango" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Blue Mango</h3><p>Wild & blue</p></div></div></a>
+<a class="card" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener"><span class="badge">Andes · Chile</span><div class="ph"><img src="gallery/blue-java-banana.jpg" alt="Turquoise Puya" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Turquoise Puya</h3><p>Metallic turquoise bloom</p></div></div></a>
+<a class="card" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener"><span class="badge">Glacial lake</span><div class="ph"><img src="gallery/lupine-lake.jpg" alt="Lupine Lake" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Lupine Lake</h3><p>Alpine blue</p></div></div></a>
+</div></section>
 
-<section class="social">
-  <div class="wrap reveal">
-    <span class="eyebrow">Follow the discoveries</span>
-    <h2 style="margin-top:8px">One minute, every day</h2>
-    <div class="row">
-      <a class="chip" href="https://www.instagram.com/1minute.plants/" target="_blank" rel="noopener">Instagram</a>
-      <a class="chip" href="https://x.com/1minuteplants" target="_blank" rel="noopener">X</a>
-      <a class="chip" href="https://www.pinterest.com/oneminp/" target="_blank" rel="noopener">Pinterest</a>
-      <a class="chip" href="https://www.youtube.com/@1minuteplants" target="_blank" rel="noopener">YouTube</a>
-      <a class="chip" href="https://1minuteplants.substack.com" target="_blank" rel="noopener">Newsletter</a>
-      <a class="chip" href="https://buymeacoffee.com/1minute.plants/e/601525" target="_blank" rel="noopener">Shop</a>
-    </div>
-  </div>
-</section>
+<section id="pdf-shop"><div class="pdfbox"><div class="sec-head reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 1 2-2h12"/></svg></span><h2>📘 PDF Shop</h2><span class="arrows"><button data-scroll="rail-guides" data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button data-scroll="rail-guides" data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></span></div>
+<div class="rail" id="rail-guides">
+<a class="card wide" href="https://buymeacoffee.com/1minute.plants/e/601525" target="_blank" rel="noopener"><span class="badge">Guide</span><div class="ph"><img src="gallery/vanilla-bee.jpg" alt="Bee on vanilla flower, honey atlas" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Chromatic Nectar Atlas</h3><p>16 rare honeys · <span class="price">$4.99</span></p></div></div></a>
+<a class="card wide" href="https://buymeacoffee.com/1minute.plants/where-buy-authentic-global-honeys-the-chromatic-nectar-atlas-vault" target="_blank" rel="noopener"><span class="badge">Free</span><div class="ph"><img src="gallery/mango-golden.jpg" alt="Golden honey colours" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Honey Vault</h3><p>Free sourcing notes</p></div></div></a>
+<a class="card wide" href="#pdf-shop"><span class="badge">PDF Guide</span><div class="ph"><img src="gallery/blue-java-banana.jpg" alt="Turquoise Puya guide" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Turquoise Puya Guide</h3><p>Grow it step by step · <span class="price">$2.99</span></p></div></div></a>
+<a class="card wide" href="https://1minuteplants.substack.com" target="_blank" rel="noopener"><span class="badge">Substack</span><div class="ph"><img src="gallery/vanilla-rain.jpg" alt="Newsletter" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Newsletter</h3><p>One minute, weekly</p></div></div></a>
+</div></div></section>
 
-<footer>
-  <div class="wrap foot">
-    <a class="logo" href="#">1Minute <span>Plants</span></a>
-    <p class="copy">© 2026 1Minute Plants. Rare plants, one minute at a time.</p>
-  </div>
-</footer>
+<section id="gallery"><div class="sec-head reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg></span><h2>Gallery</h2><span class="arrows"><button data-scroll="rail-gallery" data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button data-scroll="rail-gallery" data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></span></div>
+<div class="rail" id="rail-gallery">
+<a class="card" href="gallery.html" target="_blank" rel="noopener"><div class="ph"><img src="gallery/cashew-macro.jpg" alt="Cashew" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Cashew</h3><p>Nut outside the fruit</p></div></div></a>
+<a class="card" href="gallery.html" target="_blank" rel="noopener"><div class="ph"><img src="gallery/vanilla-bee.jpg" alt="Vanilla" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Vanilla</h3><p>One flower at a time</p></div></div></a>
+<a class="card" href="gallery.html" target="_blank" rel="noopener"><div class="ph"><img src="gallery/coco-de-mer.jpg" alt="Coco de Mer" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Coco de Mer</h3><p>Largest seed on Earth</p></div></div></a>
+<a class="card" href="gallery.html" target="_blank" rel="noopener"><div class="ph"><img src="gallery/mangosteen.jpg" alt="Mangosteen" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Mangosteen</h3><p>Queen of fruits</p></div></div></a>
+<a class="card" href="gallery.html" target="_blank" rel="noopener"><div class="ph"><img src="gallery/toucan-fruit.jpg" alt="Toucan" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Toucan</h3><p>Breakfast, beak-first</p></div></div></a>
+<a class="card" href="gallery.html" target="_blank" rel="noopener"><div class="ph"><img src="gallery/black-mango-borneo.jpg" alt="Black Mango" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Black Mango</h3><p>Borneo shade</p></div></div></a>
+<a class="card" href="gallery.html" target="_blank" rel="noopener"><div class="ph"><img src="gallery/silversword.jpg" alt="Silversword" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Silversword</h3><p>One bloom, one lifetime</p></div></div></a>
+<a class="card" href="gallery.html" target="_blank" rel="noopener"><div class="ph"><img src="gallery/peanut-butter-fruit.jpg" alt="Peanut Butter Fruit" loading="lazy" decoding="async"></div><div class="cap"><div><h3>Peanut Butter Fruit</h3><p>Tastes like it sounds</p></div></div></a>
+</div></section>
+</main>
 
+<footer><div class="wrap">© 2026 1Minute Plants · Rare plants, one minute at a time.</div></footer>
+<div class="dock">
+<a href="#" class="on" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></svg></a>
+<a href="#socials" aria-label="Socials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.6M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/></svg></a>
+<a href="#games" aria-label="Games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5-1.6 0-3-.8-3.9-2H10.9C10 17.2 8.6 18 7 18a5 5 0 0 1-5-5 5 5 0 0 1 5-5Z"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="14" r="1" fill="currentColor" stroke="none"/></svg></a>
+<a href="gallery.html" aria-label="Gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg></a>
+<a href="#pdf-shop" aria-label="PDF Shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 1 2-2h12"/></svg></a>
+</div>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,ps=[],run=true;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0);
+ const n=reduced?0:Math.min(90,Math.floor(W*H/16000));ps=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.15+Math.random()*.5,ph:Math.random()*6.28,leaf:Math.random()<.22,rot:Math.random()*6.28,vr:(Math.random()-.5)*.01,hue:Math.random()<.7?'140,255,190':'120,210,255'}));}
+size();addEventListener('resize',size);
+document.addEventListener('visibilitychange',()=>run=!document.hidden);
+(function tick(t){requestAnimationFrame(tick);if(!run||reduced)return;cx.clearRect(0,0,W,H);
+ for(const p of ps){p.y-=p.s;p.x+=Math.sin(t/1600+p.ph)*.35;p.rot+=p.vr;if(p.y<-12){p.y=H+12;p.x=Math.random()*W}
+  const a=.25+.55*Math.abs(Math.sin(t/900+p.ph));cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
+  if(p.leaf){cx.fillStyle=`rgba(${p.hue},${a*.75})`;cx.beginPath();cx.ellipse(0,0,p.r*2.6,p.r*1.15,0,0,6.29);cx.fill();}
+  else{const g=cx.createRadialGradient(0,0,0,0,0,p.r*4);g.addColorStop(0,`rgba(${p.hue},${a})`);g.addColorStop(1,`rgba(${p.hue},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(0,0,p.r*4,0,6.29);cx.fill();}
+  cx.restore();}})(0);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
-</body>
-</html>
+document.querySelectorAll('.tile,.soc,.btn,.dock a').forEach(el=>el.addEventListener('pointerdown',e=>{const r=el.getBoundingClientRect(),d=document.createElement('span');d.className='ripple';d.style.left=(e.clientX-r.left-7)+'px';d.style.top=(e.clientY-r.top-7)+'px';el.appendChild(d);setTimeout(()=>d.remove(),750)}));
+document.querySelectorAll('[data-scroll]').forEach(b=>b.onclick=()=>{const r=document.getElementById(b.dataset.scroll);r.scrollBy({left:(+b.dataset.dir)*Math.min(720,r.clientWidth*.85),behavior:reduced?'auto':'smooth'})});
+</script></body></html>
